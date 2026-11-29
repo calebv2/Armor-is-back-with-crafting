@@ -31,7 +31,6 @@ namespace PlayerArmorMod
                 MushroomChestLoot.Install(HarmonyInstance, Assets);
                 WyrmArmorLoot.Install(HarmonyInstance, Assets);
                 SpriggullHelmetLoot.Install(HarmonyInstance, Assets);
-                PhantomArmorLoot.Install(HarmonyInstance, Assets);
                 ArmorProtection.Install(HarmonyInstance);
                 server=new ArmorServer(Assets);server.Install(HarmonyInstance);
             }
@@ -39,7 +38,7 @@ namespace PlayerArmorMod
             {
                 client=new ArmorClient(Assets);client.Install(HarmonyInstance);
             }
-            Log("Player Armor 0.10.39 initialized as "+(IsServer?"server":"client")+". Armor recipes use the dedicated Armor Workshop.");
+            Log("Player Armor 0.10.43 initialized as "+(IsServer?"server":"client")+". Armor recipes use the dedicated Armor Workshop.");
             if(DiagnosticsEnabled)Log("Player Armor combat and crafting diagnostics enabled.");
         }
         public override void OnLateInitializeMelon(){if(Assets!=null)Assets.Preload();}
@@ -62,7 +61,6 @@ namespace PlayerArmorMod
                 MushroomChestLoot.Dispose();
                 WyrmArmorLoot.Dispose();
                 SpriggullHelmetLoot.Dispose();
-                PhantomArmorLoot.Dispose();
                 if(server!=null)server.Dispose();ArmorProtection.Dispose();
             }
             else

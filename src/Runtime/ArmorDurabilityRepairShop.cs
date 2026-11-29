@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace PlayerArmorMod
 {
-    // Optional admission adapter only. The existing shop still owns quotes,
-    // payment, custody, timers, and its normal native-module Restore operation.
+    // The optional shop keeps ownership of payment, custody, and repair.
     internal static class ArmorDurabilityRepairShop
     {
         static HarmonyLib.Harmony harmony;static float nextProbe;static bool installed,reportedMissing;
+        static FieldInfo quoteCoins;
         internal static void Install(HarmonyLib.Harmony value)
         {
             if(!Core.IsServer)return;
@@ -26,7 +26,11 @@ namespace PlayerArmorMod
                 var restore=type.GetMethod("Restore",BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic,null,new[]{typeof(Pickup)},null);
                 if(target==null||target.ReturnType!=typeof(bool)||quote==null||quote.ReturnType.FullName!="RepairShopMod.ServiceQuote"||restore==null)
                 {Core.Error("PLAYER_ARMOR_REPAIRSHOP_UNSUPPORTED optional repair adapter not installed; native armor retained");installed=true;return;}
-                harmony.Patch(target,postfix:new HarmonyMethod(typeof(ArmorDurabilityRepairShop),"AdmitArmor"));installed=true;
+                harmony.Patch(target,postfix:new HarmonyMethod(typeof(ArmorDurabilityRepairShop),"AdmitArmor"));
+                quoteCoins=quote.ReturnType.GetField("coins",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic);
+                if(quoteCoins?.FieldType==typeof(int)&&!quoteCoins.IsInitOnly)
+                    harmony.Patch(quote,postfix:new HarmonyMethod(typeof(ArmorDurabilityRepairShop),"DiscountLeather"));
+                installed=true;
                 Core.Log("PLAYER_ARMOR_REPAIRSHOP_READY registered armor accepted by existing shop; native payment and repair flow retained");return;
             }
             if(!reportedMissing){reportedMissing=true;Core.Log("PLAYER_ARMOR_REPAIRSHOP_OPTIONAL_NOT_FOUND armor repair requires the compatible Repair Shop mod; checking again for late load");}
@@ -42,9 +46,16 @@ namespace PlayerArmorMod
         }
         static void AdmitArmor(Pickup pickup,ref bool __result)
         {if(!__result&&NetworkSceneManager.IsServer)__result=IsRegisteredArmor(pickup);}
+        static void DiscountLeather(Pickup __0,object __result)
+        {
+            if(!NetworkSceneManager.IsServer||__result==null||!IsRegisteredArmor(__0)||
+                __0.GetComponent<ArmorPickup>().Style!=ArmorStyle.Leather)return;
+            int price=(int)quoteCoins.GetValue(__result);
+            if(price>0)quoteCoins.SetValue(__result,(int)Math.Ceiling(price*.8d));
+        }
         internal static void Dispose()
         {
-            harmony=null;installed=false;reportedMissing=false;nextProbe=0;
+            harmony=null;quoteCoins=null;installed=false;reportedMissing=false;nextProbe=0;
         }
     }
 }

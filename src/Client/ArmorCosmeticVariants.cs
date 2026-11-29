@@ -19,9 +19,7 @@ namespace PlayerArmorMod
             bool hasRegion = false;
             foreach (int region in regions)
             {
-                // A native compact mesh can change the whole garment. Every
-                // declared region must be armored before selecting it. This
-                // keeps a one-sided pauldron from shortening both shirt sleeves.
+                // Only choose the authored substitute when all its regions are covered.
                 if (!ArmorCosmeticCoverage.CoversSlot(armorMask, region)) return normal;
                 hasRegion = true;
             }
@@ -45,6 +43,10 @@ namespace PlayerArmorMod
                 // Missing or empty impeded meshes mean native hiding, rather
                 // than a usable fitted garment. Preserve every visible LOD.
                 if (compact[i] == null || compact[i].vertexCount == 0 || !compact[i].isReadable) return false;
+                var envelope = normal[i].bounds;
+                envelope.Expand(.004f);
+                if (!envelope.Contains(compact[i].bounds.min) || !envelope.Contains(compact[i].bounds.max))
+                    return false;
                 changed |= compact[i] != normal[i];
             }
             return changed;

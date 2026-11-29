@@ -17,7 +17,7 @@ namespace PlayerArmorMod
             {
                 case ArmorStyle.Metal: setWeight = 14f; break;
                 case ArmorStyle.Forgeguard: setWeight = 24f; break;
-                case ArmorStyle.Hebios: setWeight = 12f; break;
+                case ArmorStyle.Hebios: setWeight = 10f; break;
                 case ArmorStyle.Wyrm:
                 case ArmorStyle.CrystalWyrm:
                 case ArmorStyle.Phantom:

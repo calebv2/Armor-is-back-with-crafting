@@ -11,7 +11,7 @@ namespace PlayerArmorMod
         const float TransitionSlope = .48f;
         const float MinimumRegionWeight = .24f;
         const float MaximumTransition = .055f;
-        const float MaximumRelativeStretch = .75f;
+        const float MaximumRelativeStretch = .45f;
 
         struct Sample
         {
@@ -28,23 +28,6 @@ namespace PlayerArmorMod
         }
 
         static uint Flag(ArmorSlot slot) => 1u << (int)slot;
-
-        internal static bool CoveredSleeves(Mesh[] lods, uint armorMask, uint[] boneMasks)
-        {
-            if (boneMasks == null) return true;
-            uint sleeves = Flag(ArmorSlot.LeftShoulder) | Flag(ArmorSlot.RightShoulder) |
-                Flag(ArmorSlot.LeftForearm) | Flag(ArmorSlot.RightForearm);
-            uint uncovered = sleeves & ~armorMask;
-            if (uncovered == 0) return true;
-            foreach (var mesh in lods)
-            {
-                if (mesh == null || !mesh.isReadable || mesh.vertexCount == 0) continue;
-                foreach (var weight in mesh.boneWeights)
-                    if (Weight(weight, boneMasks, uncovered) >= MinimumRegionWeight) return false;
-                return true;
-            }
-            return true;
-        }
 
         static uint Region(Transform bone)
         {
@@ -148,8 +131,8 @@ namespace PlayerArmorMod
 
             bool Taper(int from, int to)
             {
-                if (from == to || samples[from].Slot < 0 || samples[to].Slot < 0 ||
-                    Vector3.Dot(samples[from].Inward, samples[to].Inward) < .5f) return false;
+                if (from == to || samples[from].Slot < 0 || samples[from].Slot != samples[to].Slot ||
+                    Vector3.Dot(samples[from].Inward, samples[to].Inward) < .75f) return false;
                 float spacing = Vector3.Distance(samples[from].Position, samples[to].Position);
                 if (spacing > MaximumTransition) return false;
                 float next = Mathf.Min(samples[to].Allowable, Mathf.Min(MaximumTransition, distances[from]) - spacing * TransitionSlope);

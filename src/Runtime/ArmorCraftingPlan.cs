@@ -24,7 +24,7 @@ namespace PlayerArmorMod
             unchecked{uint hash=2166136261;foreach(char c in value){hash^=c;hash*=16777619;}return (hash%65535)+1;}
         }
         internal static string PageName(ArmorPieceDefinition definition)
-        {return "ATT_ArmorRecipe_"+(definition.Style==ArmorStyle.Metal?"Iron_":definition.Style+"_")+definition.PrefabName.Substring(definition.PrefabName.IndexOf("Armor_",StringComparison.Ordinal)+6);}
+        {return definition.Style==ArmorStyle.SalletHelmet?"ATT_ArmorRecipe_Sallet_Helmet":"ATT_ArmorRecipe_"+(definition.Style==ArmorStyle.Metal?"Iron_":definition.Style+"_")+definition.PrefabName.Substring(definition.PrefabName.IndexOf("Armor_",StringComparison.Ordinal)+6);}
         internal static int Count(ArmorRecipeSettings recipe)
         {
             if(recipe==null||recipe.ingredients==null||recipe.ingredients.Length==0)throw new InvalidOperationException("An armor recipe needs ingredients");

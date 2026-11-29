@@ -1,453 +1,584 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "protectionEnabled": true,
   "durabilityEnabled": true,
   "cosmeticCompatibilityEnabled": true,
   "craftingEnabled": true,
-  "mushroomChestChancePercent": 10,
+  "mushroomChestChancePercent": 10.0,
   "woodMaterials": [
     {
       "material": "Birch",
       "durabilityMultiplier": 0.8,
-      "damageReductionMultiplier": 0.8
+      "damageReductionMultiplier": 0.6363636,
+      "weightMultiplier": 0.8125,
+      "projectileDamageReductionMultiplier": 0.454545468
     },
     {
       "material": "Oak",
-      "durabilityMultiplier": 1,
-      "damageReductionMultiplier": 1
+      "durabilityMultiplier": 1.0,
+      "damageReductionMultiplier": 1.0,
+      "weightMultiplier": 1.0,
+      "projectileDamageReductionMultiplier": 0.8181819
     },
     {
       "material": "Walnut",
       "durabilityMultiplier": 1.2,
-      "damageReductionMultiplier": 1.15
+      "damageReductionMultiplier": 1.36363637,
+      "weightMultiplier": 1.0625,
+      "projectileDamageReductionMultiplier": 1.13636363
     },
     {
       "material": "Redwood",
       "durabilityMultiplier": 1.4,
-      "damageReductionMultiplier": 1.3
+      "damageReductionMultiplier": 1.72727275,
+      "weightMultiplier": 0.9375,
+      "projectileDamageReductionMultiplier": 1.50000012
     },
     {
       "material": "Ash",
       "durabilityMultiplier": 1.6,
-      "damageReductionMultiplier": 1.45
+      "damageReductionMultiplier": 2.0454545,
+      "weightMultiplier": 1.125,
+      "projectileDamageReductionMultiplier": 1.81818187
+    }
+  ],
+  "metalMaterials": [
+    {
+      "material": "Gold",
+      "materialHash": 56394,
+      "protection": 0.15,
+      "forgeguardMelee": 0.15,
+      "forgeguardProjectile": 0.15
+    },
+    {
+      "material": "Copper",
+      "materialHash": 20186,
+      "protection": 0.22,
+      "forgeguardMelee": 0.4,
+      "forgeguardProjectile": 0.45
+    },
+    {
+      "material": "Iron",
+      "materialHash": 1,
+      "protection": 0.35,
+      "forgeguardMelee": 0.65,
+      "forgeguardProjectile": 0.75
+    },
+    {
+      "material": "Red Iron",
+      "materialHash": 31468,
+      "protection": 0.38,
+      "forgeguardMelee": 0.675,
+      "forgeguardProjectile": 0.765
+    },
+    {
+      "material": "Electrum",
+      "materialHash": 24028,
+      "protection": 0.41,
+      "forgeguardMelee": 0.7,
+      "forgeguardProjectile": 0.78
+    },
+    {
+      "material": "Silver",
+      "materialHash": 28618,
+      "protection": 0.44,
+      "forgeguardMelee": 0.725,
+      "forgeguardProjectile": 0.795
+    },
+    {
+      "material": "Palladium",
+      "materialHash": 24094,
+      "protection": 0.46,
+      "forgeguardMelee": 0.742,
+      "forgeguardProjectile": 0.805
+    },
+    {
+      "material": "Viridium",
+      "materialHash": 16222,
+      "protection": 0.49,
+      "forgeguardMelee": 0.767,
+      "forgeguardProjectile": 0.82
+    },
+    {
+      "material": "Mythril",
+      "materialHash": 31174,
+      "protection": 0.52,
+      "forgeguardMelee": 0.792,
+      "forgeguardProjectile": 0.835
+    },
+    {
+      "material": "Valyan",
+      "materialHash": 31502,
+      "protection": 0.55,
+      "forgeguardMelee": 0.817,
+      "forgeguardProjectile": 0.85
+    },
+    {
+      "material": "Darksteel",
+      "materialHash": 55232,
+      "protection": 0.57,
+      "forgeguardMelee": 0.833,
+      "forgeguardProjectile": 0.86
+    },
+    {
+      "material": "Crysteel",
+      "materialHash": 1129794818,
+      "protection": 0.58,
+      "forgeguardMelee": 0.842,
+      "forgeguardProjectile": 0.865
+    },
+    {
+      "material": "Ember Steel",
+      "materialHash": 1162693889,
+      "protection": 0.59,
+      "forgeguardMelee": 0.85,
+      "forgeguardProjectile": 0.87
+    },
+    {
+      "material": "Pink Diamond",
+      "materialHash": 1346653441,
+      "protection": 0.6,
+      "forgeguardMelee": 0.858,
+      "forgeguardProjectile": 0.875
+    },
+    {
+      "material": "Jade Steel",
+      "materialHash": 1245990145,
+      "protection": 0.62,
+      "forgeguardMelee": 0.875,
+      "forgeguardProjectile": 0.885
+    },
+    {
+      "material": "Light & Dark Steel",
+      "materialHash": 1279544577,
+      "protection": 0.63,
+      "forgeguardMelee": 0.883,
+      "forgeguardProjectile": 0.89
+    },
+    {
+      "material": "Death Steel",
+      "materialHash": 1145392385,
+      "protection": 0.65,
+      "forgeguardMelee": 0.9,
+      "forgeguardProjectile": 0.9
     }
   ],
   "pieces": [
     {
       "prefabName": "ATT_IronArmor_Helmet",
       "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_IronArmor_Cuirass",
       "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_IronArmor_Pauldron_Left",
       "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_IronArmor_Pauldron_Right",
       "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_IronArmor_Bracer_Left",
       "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_IronArmor_Bracer_Right",
       "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_IronArmor_Tassets",
       "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_LeatherArmor_Helmet",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_LeatherArmor_Cuirass",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_LeatherArmor_Pauldron_Left",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_LeatherArmor_Pauldron_Right",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_LeatherArmor_Bracer_Left",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_LeatherArmor_Bracer_Right",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_LeatherArmor_Tassets",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WoodlandArmor_Helmet",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.22,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WoodlandArmor_Cuirass",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.22,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WoodlandArmor_Pauldron_Left",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.22,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WoodlandArmor_Pauldron_Right",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.22,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WoodlandArmor_Bracer_Left",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.22,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WoodlandArmor_Bracer_Right",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.22,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WoodlandArmor_Tassets",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.22,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_HebiosArmor_Helmet",
-      "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.31,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_HebiosArmor_Cuirass",
-      "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.31,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_HebiosArmor_Pauldron_Left",
-      "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.31,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_HebiosArmor_Pauldron_Right",
-      "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.31,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_HebiosArmor_Bracer_Left",
-      "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.31,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_HebiosArmor_Bracer_Right",
-      "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.31,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_HebiosArmor_Tassets",
-      "damageReduction": 0.35,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.31,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_MushroomArmor_Helmet",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_MushroomArmor_Cuirass",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_MushroomArmor_Pauldron_Left",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_MushroomArmor_Pauldron_Right",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_MushroomArmor_Bracer_Left",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_MushroomArmor_Bracer_Right",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_MushroomArmor_Tassets",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WyrmArmor_Helmet",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.2,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WyrmArmor_Cuirass",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.2,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WyrmArmor_Pauldron_Left",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.2,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WyrmArmor_Pauldron_Right",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.2,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WyrmArmor_Bracer_Left",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.2,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WyrmArmor_Bracer_Right",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.2,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_WyrmArmor_Tassets",
-      "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.2,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_CrystalWyrmArmor_Helmet",
-      "damageReduction": 0.3,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.4,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_CrystalWyrmArmor_Cuirass",
-      "damageReduction": 0.3,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.4,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_CrystalWyrmArmor_Pauldron_Left",
-      "damageReduction": 0.3,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.4,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_CrystalWyrmArmor_Pauldron_Right",
-      "damageReduction": 0.3,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.4,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_CrystalWyrmArmor_Bracer_Left",
-      "damageReduction": 0.3,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.4,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_CrystalWyrmArmor_Bracer_Right",
-      "damageReduction": 0.3,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.4,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_CrystalWyrmArmor_Tassets",
-      "damageReduction": 0.3,
-      "maximumDurability": 250,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.4,
+      "maximumDurability": 250.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_Helmet_Newsboy",
-      "damageReduction": 0,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "damageReduction": 0.0,
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_Helmet_Bucket",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_Helmet_SpriggullFull",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_Helmet_Cauldron",
       "damageReduction": 0.18,
-      "maximumDurability": 125,
-      "wearPerAbsorbedDamage": 1
+      "maximumDurability": 125.0,
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_ForgeguardArmor_Helmet",
       "damageReduction": 0.65,
-      "maximumDurability": 500,
-      "wearPerAbsorbedDamage": 1,
+      "maximumDurability": 500.0,
+      "wearPerAbsorbedDamage": 1.0,
       "projectileDamageReduction": 0.75,
       "movementPenalty": 0.03
     },
     {
       "prefabName": "ATT_ForgeguardArmor_Cuirass",
       "damageReduction": 0.65,
-      "maximumDurability": 500,
-      "wearPerAbsorbedDamage": 1,
+      "maximumDurability": 500.0,
+      "wearPerAbsorbedDamage": 1.0,
       "projectileDamageReduction": 0.75,
       "movementPenalty": 0.09
     },
     {
       "prefabName": "ATT_ForgeguardArmor_Pauldron_Left",
       "damageReduction": 0.65,
-      "maximumDurability": 500,
-      "wearPerAbsorbedDamage": 1,
+      "maximumDurability": 500.0,
+      "wearPerAbsorbedDamage": 1.0,
       "projectileDamageReduction": 0.75,
       "movementPenalty": 0.045
     },
     {
       "prefabName": "ATT_ForgeguardArmor_Pauldron_Right",
       "damageReduction": 0.65,
-      "maximumDurability": 500,
-      "wearPerAbsorbedDamage": 1,
+      "maximumDurability": 500.0,
+      "wearPerAbsorbedDamage": 1.0,
       "projectileDamageReduction": 0.75,
       "movementPenalty": 0.045
     },
     {
       "prefabName": "ATT_ForgeguardArmor_Bracer_Left",
       "damageReduction": 0.65,
-      "maximumDurability": 500,
-      "wearPerAbsorbedDamage": 1,
+      "maximumDurability": 500.0,
+      "wearPerAbsorbedDamage": 1.0,
       "projectileDamageReduction": 0.75,
       "movementPenalty": 0.02
     },
     {
       "prefabName": "ATT_ForgeguardArmor_Bracer_Right",
       "damageReduction": 0.65,
-      "maximumDurability": 500,
-      "wearPerAbsorbedDamage": 1,
+      "maximumDurability": 500.0,
+      "wearPerAbsorbedDamage": 1.0,
       "projectileDamageReduction": 0.75,
       "movementPenalty": 0.02
     },
     {
       "prefabName": "ATT_ForgeguardArmor_Tassets",
       "damageReduction": 0.65,
-      "maximumDurability": 500,
-      "wearPerAbsorbedDamage": 1,
+      "maximumDurability": 500.0,
+      "wearPerAbsorbedDamage": 1.0,
       "projectileDamageReduction": 0.75,
       "movementPenalty": 0.05
     },
     {
       "prefabName": "ATT_FireWyrmArmor_Helmet",
-      "damageReduction": 0.36,
+      "damageReduction": 0.6,
       "maximumDurability": 287.5,
-      "wearPerAbsorbedDamage": 1
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_FireWyrmArmor_Cuirass",
-      "damageReduction": 0.36,
+      "damageReduction": 0.6,
       "maximumDurability": 287.5,
-      "wearPerAbsorbedDamage": 1
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_FireWyrmArmor_Pauldron_Left",
-      "damageReduction": 0.36,
+      "damageReduction": 0.6,
       "maximumDurability": 287.5,
-      "wearPerAbsorbedDamage": 1
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_FireWyrmArmor_Pauldron_Right",
-      "damageReduction": 0.36,
+      "damageReduction": 0.6,
       "maximumDurability": 287.5,
-      "wearPerAbsorbedDamage": 1
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_FireWyrmArmor_Bracer_Left",
-      "damageReduction": 0.36,
+      "damageReduction": 0.6,
       "maximumDurability": 287.5,
-      "wearPerAbsorbedDamage": 1
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_FireWyrmArmor_Bracer_Right",
-      "damageReduction": 0.36,
+      "damageReduction": 0.6,
       "maximumDurability": 287.5,
-      "wearPerAbsorbedDamage": 1
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_FireWyrmArmor_Tassets",
-      "damageReduction": 0.36,
+      "damageReduction": 0.6,
       "maximumDurability": 287.5,
-      "wearPerAbsorbedDamage": 1
+      "wearPerAbsorbedDamage": 1.0
     },
     {
       "prefabName": "ATT_PhantomArmor_Helmet",

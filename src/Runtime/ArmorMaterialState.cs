@@ -122,6 +122,7 @@ namespace PlayerArmorMod
         {
             bool changed=crafted!=isCrafted||valid!=isValid||average!=value||layoutVersion!=layout||hashes==null||!hashes.SequenceEqual(materialHashes);
             crafted=isCrafted;valid=isValid;average=value;layoutVersion=layout;hashes=(uint[])materialHashes.Clone();
+            if(marker==null)marker=GetComponent<ArmorPickup>();
             if(marker!=null)
             {
                 ArmorDurability.RefreshMaximum(marker);
@@ -135,16 +136,22 @@ namespace PlayerArmorMod
                     try{handler(marker);}catch(Exception error){Core.Error("PLAYER_ARMOR_MATERIAL_VISUAL_FAILED "+error.GetBaseException().Message);}
             }
         }
-        void RefreshWeight()
+        internal void RefreshWeight()
         {
+            if(marker==null)return;
             int count = crafted && valid
-                ? ArmorWeightPolicy.PlateCount(marker.Style, (ArmorSlot)marker.Slot, layoutVersion, hashes.Length)
+                ? marker.Style==ArmorStyle.Woodland?hashes.Length:
+                    ArmorWeightPolicy.PlateCount(marker.Style, (ArmorSlot)marker.Slot, layoutVersion, hashes.Length)
                 : 0;
             double total = 0;
             for (int i = 0; i < count; i++)
             {
-                var metal = Alta.HashedGeneralValue<PhysicalMaterial>.Get(hashes[i]);
-                total += ArmorWeightPolicy.MaterialMultiplier(metal == null ? 1f : metal.WeightMultiplier);
+                if(marker.Style==ArmorStyle.Woodland)total+=ArmorWoodPolicy.WeightMultiplier(hashes[i]);
+                else
+                {
+                    var metal=Alta.HashedGeneralValue<PhysicalMaterial>.Get(hashes[i]);
+                    total+=ArmorWeightPolicy.MaterialMultiplier(metal==null?1f:metal.WeightMultiplier);
+                }
             }
             ArmorWeight.Refresh(marker, count == 0 ? 1f : (float)(total / count));
         }

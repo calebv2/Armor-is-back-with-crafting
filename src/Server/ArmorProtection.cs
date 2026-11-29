@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Alta.Character;
 using Alta.Impact;
+using Alta.Intelligence;
 using Alta.Networking;
 using HarmonyLib;
 using UnityEngine;
@@ -13,6 +14,8 @@ namespace PlayerArmorMod
         static readonly Dictionary<PlayerCharacter,ArmorHarness> harnesses=new Dictionary<PlayerCharacter,ArmorHarness>();
         static readonly Dictionary<float,ArmorDefinition> definitions=new Dictionary<float,ArmorDefinition>();
         static uint definitionRevision;static float nextRefresh;
+        static bool fireSourceChecked;
+        static DamageData enemyFireSource;
         sealed class HitState{internal ArmorPickup Piece;internal float HealthBefore,ReducedDamage,Multiplier,WearRate;}
         internal static void Install(HarmonyLib.Harmony harmony)
         {
@@ -60,15 +63,17 @@ namespace PlayerArmorMod
             var hit=impact as ImpactHit;
             bool areaDamage=impact!=null&&impact.Source==DamageSource.AreaOfEffect;
             bool physicalImpact=hit!=null&&!hit.IsDebugHit&&hit.IsValid&&hit.Source==DamageSource.Impact&&ArmorProtectionPolicy.IsProtectedImpact(hit.ImpactType);
-            if(owner==null||!owner.IsAlive||owner.IsSpirit||(!areaDamage&&!physicalImpact)
+            if(owner==null||!owner.IsAlive||owner.IsSpirit
                 ||!ArmorDurabilityPolicy.Finite(healthDamage)||!ArmorDurabilityPolicy.Finite(crippleDamage)||healthDamage<=0)return;
+            bool enemyFire=impact!=null&&impact.Source==DamageSource.Fire&&IsEnemyFire(impact);
+            if(!areaDamage&&!physicalImpact&&!enemyFire)return;
             ArmorHarness harness;ArmorSlot slot;
             // Equipped items belong to the server's saved player inventory.
             // Client presentation heartbeats do not change their protection.
             if(!harnesses.TryGetValue(owner,out harness)||harness==null||harness.Owner!=owner||harness.Entity==null||harness.Entity.IsBeingDestroyed||harness.Docks==null)
             {if(Core.DiagnosticsEnabled)Core.Log("PLAYER_ARMOR_HIT skipped=authoritative_harness_unavailable");return;}
             slot=ArmorSlot.Chest;
-            if(!areaDamage&&!Region(hit,__instance,out slot))
+            if(!areaDamage&&!enemyFire&&!Region(hit,__instance,out slot))
             {if(Core.DiagnosticsEnabled)Core.Log("PLAYER_ARMOR_HIT skipped=unrecognized_region detector="+(hit.ImpactDetector==null?"null":hit.ImpactDetector.name));return;}
             int index=(int)slot;if(index>=harness.Docks.Length)return;var dock=harness.Docks[index];
             if(dock==null||dock.QuantityStored!=1||!dock.HasDockedPickup)
@@ -82,17 +87,52 @@ namespace PlayerArmorMod
                 ||marker.GetComponent<DurabilityModule>()!=pickup.DurabilityModule)
             {if(Core.DiagnosticsEnabled)Core.Log("PLAYER_ARMOR_HIT slot="+slot+" skipped=prefab_or_durability_mismatch");return;}
             var balance=ArmorSettings.GetPiece(marker.Style,slot);
-            float configured=ArmorWoodPolicy.EffectiveReduction(marker,areaDamage?balance.damageReduction:ArmorProjectileProtection.Reduction(hit,balance));
+            bool splash=areaDamage||(physicalImpact&&hit.ImpactType==ImpactType.Explosive);
+            bool projectile=physicalImpact&&!splash&&ArmorProjectileProtection.IsProjectile(hit);
+            bool melee=physicalImpact&&!splash&&!projectile;
+            float configured=ArmorProjectileProtection.Reduction(projectile,balance);
+            if(enemyFire)
+                configured=marker.Style==ArmorStyle.FireWyrm?.35f:0f;
+            else if(splash&&marker.Style==ArmorStyle.Mushroom&&slot==ArmorSlot.Chest&&configured>0f)
+                configured+=.10f;
+            else
+            {
+                if(melee||projectile)configured=ArmorMetalProtection.EffectiveReduction(marker,configured,projectile);
+                configured=ArmorWoodPolicy.EffectiveReduction(marker,configured,projectile,melee&&hit.ImpactType==ImpactType.Blunt);
+            }
             float reduction=ArmorDurabilityPolicy.Reduction(configured,ArmorDurability.Condition(marker),ArmorSettings.Current.durabilityEnabled);
             if(reduction<=0)
             {if(Core.DiagnosticsEnabled)Core.Log("PLAYER_ARMOR_HIT slot="+slot+" skipped=no_protection condition="+ArmorDurability.Condition(marker));return;}
             // Reuse original ArmorDefinition's per-impact multiplier. Native
             // DetectImpact may already apply other equipment; our definition is
             // deliberately never assigned there, so our contribution occurs once.
-            float multiplier=Definition(reduction).GetMultiplier(areaDamage?ImpactType.Explosive:hit.ImpactType);
+            float multiplier=enemyFire?1f-reduction:Definition(reduction).GetMultiplier(areaDamage?ImpactType.Explosive:hit.ImpactType);
             if(!ArmorDurabilityPolicy.Finite(multiplier)||multiplier<=0||multiplier>=1)return;
             healthDamage*=multiplier;crippleDamage*=multiplier;
-            __state=new HitState{Piece=marker,HealthBefore=__instance.Health,ReducedDamage=healthDamage,Multiplier=multiplier,WearRate=balance.wearPerAbsorbedDamage};
+            float wear=balance.wearPerAbsorbedDamage;
+            if((projectile&&marker.Style==ArmorStyle.CrystalWyrm)||(melee&&marker.Style==ArmorStyle.Wyrm&&IsCreatureMelee(hit)))
+                wear*=.8f;
+            __state=new HitState{Piece=marker,HealthBefore=__instance.Health,ReducedDamage=healthDamage,Multiplier=multiplier,WearRate=wear};
+        }
+        static bool IsCreatureMelee(ImpactHit hit)
+        {
+            if(hit.PlayerWielder!=null)return false;
+            if(hit.Wielder!=null&&hit.Wielder.GetComponentInChildren<IAgent>(true)!=null)return true;
+            var impactor=(hit as ImpactHitWithTool)?.Impactor;
+            return impactor!=null&&impactor.GetComponentInParent<IAgent>()!=null;
+        }
+
+        static bool IsEnemyFire(DamageData damage)
+        {
+            // Extended Televator uses the same identifiable DamageData instance
+            // for the Fire Wyrm blast and burn. Generic fire can be environmental.
+            if(!fireSourceChecked)
+            {
+                fireSourceChecked=true;
+                var fire=AccessTools.TypeByName("Televator200.FireWyrms");
+                if(fire!=null)enemyFireSource=AccessTools.Field(fire,"FireDamage")?.GetValue(null) as DamageData;
+            }
+            return ReferenceEquals(damage,enemyFireSource);
         }
         static void ReceivePostfix(HealthObject __instance,HitState __state)
         {
@@ -104,6 +144,6 @@ namespace PlayerArmorMod
             if(log)Core.Log("PLAYER_ARMOR_HIT slot="+(ArmorSlot)__state.Piece.Slot+" absorbed="+absorbed+" wear="+(absorbed*__state.WearRate)+" conditionBefore="+before+" conditionAfter="+ArmorDurability.Condition(__state.Piece)+" durabilityEnabled="+ArmorSettings.Current.durabilityEnabled);
         }
         static void ClearDefinitions(){foreach(var definition in definitions.Values)if(definition!=null)UnityEngine.Object.Destroy(definition);definitions.Clear();}
-        internal static void Dispose(){harnesses.Clear();ClearDefinitions();definitionRevision=0;nextRefresh=0;}
+        internal static void Dispose(){harnesses.Clear();ClearDefinitions();definitionRevision=0;nextRefresh=0;fireSourceChecked=false;enemyFireSource=null;}
     }
 }

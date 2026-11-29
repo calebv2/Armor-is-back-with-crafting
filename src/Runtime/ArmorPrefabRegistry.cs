@@ -245,12 +245,19 @@ namespace PlayerArmorMod
                 var forgeguardRecipes = ArmorCatalog.ForgeguardPieces.Where(definition =>
                     ForgeguardPieces[(int)definition.Slot] != null &&
                     (advertised == null || advertised.Contains(RegistryKey(ArmorCraftingPlan.PageName(definition)))));
-                ArmorCrafting.RegisterBatch(Core.Instance,staging,this,forgeguardRecipes,true);
+                ArmorCrafting.RegisterBatch(Core.Instance,staging,this,forgeguardRecipes,false);
                 harness.FireWyrmItems = RegisterExpansion(staging, donor, ArmorCatalog.FireWyrmPieces,
                     FireWyrmPieces, harness, stand, advertised);
                 harness.PhantomItems = RegisterExpansion(staging, donor, ArmorCatalog.PhantomPieces,
                     PhantomPieces, harness, stand, advertised);
                 RegisterSallet(staging, donor, harness, stand);
+                var salletRecipe = ArmorCatalog.Get(ArmorStyle.SalletHelmet,ArmorSlot.Head);
+                bool hasSalletRecipe = PrefabFor(salletRecipe.Style,salletRecipe.Slot)!=null &&
+                    ArmorSemanticLayout.HasMetadata(PickupArt(salletRecipe).GetComponent<MeshFilter>().sharedMesh);
+                if(hasSalletRecipe && !Core.IsServer)
+                    hasSalletRecipe=AdvertisedPrefabs(salletOwner).Contains(RegistryKey(ArmorCraftingPlan.PageName(salletRecipe),salletOwner));
+                ArmorCrafting.RegisterBatch(hasSalletRecipe?salletOwner:mod,staging,this,
+                    hasSalletRecipe?new[]{salletRecipe}:Array.Empty<ArmorPieceDefinition>(),true);
                 Ready=true;Core.Log("PLAYER_ARMOR_REGISTERED harness="+Harness.Hash+" sockets=7 items="+
                     ArmorCatalog.AllPieces.Count(definition=>PrefabFor(definition.Style,definition.Slot)!=null)+
                     " protection=native durability=native");
@@ -268,6 +275,7 @@ namespace PlayerArmorMod
                             else if(definition.Style==ArmorStyle.FireWyrm)loot=", Fire Wyrm kill loot";
                             else if(definition.Style==ArmorStyle.NewsboyHelmet||definition.Style==ArmorStyle.BucketHelmet||definition.Style==ArmorStyle.CauldronHelmet)loot=", world chest loot";
                             else if(definition.Style==ArmorStyle.SpriggullFullHelmet)loot=", Spriggull kill loot";
+                            else if(definition.Style==ArmorStyle.Phantom)loot=", retired; keeps saved items";
                             var prefab=PrefabFor(definition.Style,definition.Slot);
                             return definition.PrefabName+" #"+prefab.Hash+" ("+definition.Style+" "+definition.Slot+loot+")";
                         }).ToList();
@@ -354,9 +362,9 @@ namespace PlayerArmorMod
             var template=BuildPickup(staging,donor,definition);
             var prefab=(owner??mod).RegisterCustomPrefab(template,definition.PrefabName);
             if(prefab==null)throw new InvalidOperationException("SyncLib refused "+definition.PrefabName);
-            if(ArmorCatalog.IsWyrmStyle(definition.Style)||ArmorCatalog.IsStandaloneHelmet(definition.Style)||definition.Style==ArmorStyle.Phantom)
+            if(ArmorCatalog.IsWyrmStyle(definition.Style)||ArmorCatalog.IsStandaloneHelmet(definition.Style))
                 ArmorNative.Set(prefab,"canBeSpawnedThroughCommand",true);
-            if(ArmorCatalog.IsChestOnly(definition.Style))prefab.DisableSpawnThroughCommands();
+            if(ArmorCatalog.IsChestOnly(definition.Style)||definition.Style==ArmorStyle.Phantom)prefab.DisableSpawnThroughCommands();
             if(template.GetComponent<NetworkRigidbody>()==null)throw new InvalidOperationException("SyncLib did not add armor NetworkRigidbody");
             prefab.SaveMode=ATT.Saving.SaveMode.Base;
             var pickup=template.GetComponent<Pickup>();

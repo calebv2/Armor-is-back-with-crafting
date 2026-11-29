@@ -19,7 +19,7 @@ namespace PlayerArmorMod
         {
             ArmorCraftingPlan.Count(recipe);
             ArmorConstructionPlan.Validate(recipe);
-            if(!ArmorCatalog.RecipePagePieces.Any(p=>p.PrefabName==recipe.prefabName)||recipe.ingredients.Length>8)
+            if((recipe.prefabName!=ArmorCatalog.SalletPrefabName&&!ArmorCatalog.RecipePagePieces.Any(p=>p.PrefabName==recipe.prefabName))||recipe.ingredients.Length>8)
                 throw new InvalidDataException("Unknown armor recipe result or excessive ingredient kinds");
             var normalized=new ArmorRecipeSettings{prefabName=recipe.prefabName,layoutVersion=recipe.layoutVersion,ingredients=recipe.ingredients.Select(i=>new ArmorIngredientSettings
                 {code=Normalize(i.code),material=string.IsNullOrEmpty(i.material)?null:Normalize(i.material),quantity=i.quantity})

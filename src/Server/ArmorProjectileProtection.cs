@@ -18,10 +18,9 @@ namespace PlayerArmorMod
             if(impactor!=null&&(impactor.GetComponentInParent<Projectile>()!=null||impactor.GetComponentInParent<RaycastProjectile>()!=null))return true;
             return pickup!=null&&pickup.LastPlayerInteractor!=null&&pickup.Rigidbody!=null&&pickup.Rigidbody.velocity.sqrMagnitude>1f;
         }
-        internal static float Reduction(ImpactHit hit,ArmorPieceSettings balance)
+        internal static float Reduction(bool projectile,ArmorPieceSettings balance)
         {
-            return balance.projectileDamageReduction.HasValue&&IsProjectile(hit)
-                ?balance.projectileDamageReduction.Value:balance.damageReduction;
+            return projectile?balance.projectileDamageReduction??balance.damageReduction:balance.damageReduction;
         }
     }
 }

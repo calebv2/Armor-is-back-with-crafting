@@ -84,6 +84,7 @@ namespace PlayerArmorMod
         internal static ArmorRecipeSettings ActiveSettings(ArmorRecipeSettings settings)
         {
             uint layout=ArmorConstructionPlan.Layout(settings);
+            if(settings.prefabName==ArmorCatalog.SalletPrefabName)return settings;
             bool bucket=settings.prefabName==ArmorCatalog.WoodlandPieces[0].PrefabName&&(layout==2||layout==3);
             if(!bucket&&layout!=2)return settings;
             return new ArmorRecipeSettings{prefabName=settings.prefabName,layoutVersion=bucket?ArmorConstructionPlan.WoodlandBucketLayout:3,

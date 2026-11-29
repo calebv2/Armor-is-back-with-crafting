@@ -410,7 +410,7 @@ namespace PlayerArmorMod
                 ArmorCosmeticCoverage.SetRig(binding.Packer, binding.CosmeticBones, binding.CosmeticBindPoses?.Length ?? 0);
             }
             if (binding.CosmeticBones != null)
-                for (int i = 0; i < SlotCount; i++)
+                for (int i = (int)ArmorSlot.Chest; i < SlotCount; i++)
                 {
                     var part = binding.Parts[i];
                     if ((visibleArmor & (1u << i)) == 0 || part.Visual == binding.FittedVisuals[i]) continue;

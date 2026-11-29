@@ -10,6 +10,8 @@ namespace PlayerArmorMod
     {
         const float Clearance = .004f;
         const float MinimumRadius = .006f;
+        const float FabricGap = .0035f;
+        const float MaximumClothTuck = .045f;
         readonly Node root;
         readonly Vector3 center;
         readonly Vector3 axis;
@@ -19,23 +21,6 @@ namespace PlayerArmorMod
             if (triangles.Count > 0) root = new Node(triangles.ToArray(), 0, triangles.Count);
             this.center = center;
             this.axis = axis.normalized;
-        }
-
-        internal bool TryTuck(Vector3 point, out Vector3 fitted)
-        {
-            fitted = point;
-            if (root == null) return false;
-            Vector3 origin = center + Vector3.Dot(point - center, axis) * axis;
-            Vector3 radial = point - origin;
-            float radius = radial.magnitude;
-            if (radius < MinimumRadius) return false;
-            var ray = new Ray(origin, radial / radius);
-            float shellDistance = radius + Clearance;
-            if (!root.FindSurface(ray, ref shellDistance)) return false;
-            float innerRadius = Mathf.Max(MinimumRadius, shellDistance - Clearance);
-            if (innerRadius >= radius) return false;
-            fitted = ray.GetPoint(innerRadius);
-            return true;
         }
 
         internal static ArmorCosmeticShell BodySurface(IEnumerable<Mesh> meshes)
@@ -56,19 +41,29 @@ namespace PlayerArmorMod
             Vector3 radial = point - origin;
             float radius = radial.magnitude;
             if (radius < MinimumRadius) return false;
-            var ray = new Ray(origin, radial / radius);
-            float skin = radius;
-            if (!body.root.FindSurface(ray, ref skin)) return false;
-            const float FabricGap = .0035f;
-            allowable = radius - (skin + FabricGap);
-            if (allowable <= 0f) return false;
-            inward = -ray.direction;
+            // The joint only selects the local side of the body. Press cloth
+            // toward the actual skin surface instead of toward the joint axis.
+            Vector3 outward = radial / radius;
+            float radialDistance = radius;
+            Vector3 normal = Vector3.zero;
+            if (!body.root.FindSurfaceNormal(new Ray(point, -outward), ref radialDistance, ref normal, .0001f))
+                return false;
+            float alignment = Vector3.Dot(outward, normal);
+            if (alignment < .55f) return false;
+
+            var towardSkin = new Ray(point, -normal);
+            float skinDistance = radialDistance + FabricGap;
+            if (!body.root.FindSurface(towardSkin, ref skinDistance, .0001f) || skinDistance <= FabricGap)
+                return false;
+            inward = towardSkin.direction;
+            allowable = Mathf.Min(MaximumClothTuck, skinDistance - FabricGap);
 
             // Skip straps or plate faces buried beneath the body. A real gap
             // between the base skin and armor is required for the underlayer.
-            float shell = radius + Clearance;
-            if (root.FindSurface(ray, ref shell, skin + FabricGap))
-                required = Mathf.Clamp(radius - (shell - Clearance), 0f, allowable);
+            var fromSkin = new Ray(towardSkin.GetPoint(skinDistance), normal);
+            float shell = skinDistance + Clearance;
+            if (root.FindSurface(fromSkin, ref shell, FabricGap) && skinDistance - shell <= MaximumClothTuck)
+                required = Mathf.Clamp(skinDistance - shell + Clearance, 0f, allowable);
             return true;
         }
 
@@ -214,6 +209,8 @@ namespace PlayerArmorMod
                 closest = distance;
                 return true;
             }
+
+            internal Vector3 Normal => Vector3.Cross(edgeA, edgeB).normalized;
         }
 
         // Subdivide the triangle bounds so a fitting pass need only test the
@@ -248,11 +245,26 @@ namespace PlayerArmorMod
 
             internal bool FindSurface(Ray ray, ref float closest, float minimum = MinimumRadius)
             {
+                Vector3 unused = Vector3.zero;
+                return FindSurface(ray, ref closest, ref unused, false, minimum);
+            }
+
+            internal bool FindSurfaceNormal(Ray ray, ref float closest, ref Vector3 normal, float minimum) =>
+                FindSurface(ray, ref closest, ref normal, true, minimum);
+
+            bool FindSurface(Ray ray, ref float closest, ref Vector3 normal, bool trackNormal, float minimum)
+            {
                 if (!bounds.IntersectRay(ray, out float distance) || distance > closest) return false;
                 if (triangles == null)
-                    return left.FindSurface(ray, ref closest, minimum) | right.FindSurface(ray, ref closest, minimum);
+                    return left.FindSurface(ray, ref closest, ref normal, trackNormal, minimum) |
+                           right.FindSurface(ray, ref closest, ref normal, trackNormal, minimum);
                 bool hit = false;
-                for (int i = start; i < start + count; i++) hit |= triangles[i].FindSurface(ray, ref closest, minimum);
+                for (int i = start; i < start + count; i++)
+                {
+                    if (!triangles[i].FindSurface(ray, ref closest, minimum)) continue;
+                    hit = true;
+                    if (trackNormal) normal = triangles[i].Normal;
+                }
                 return hit;
             }
         }

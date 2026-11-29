@@ -187,14 +187,15 @@ namespace PlayerArmorMod
                 if (mask == 0) continue;
                 bool impeded = input.Arguments.IsImpeded;
                 var nativeLods = impeded ? part.ImpededLods : part.Lods;
-                var lods = ArmorCosmeticVariants.SelectLods(part, coverage.Mask, impeded);
+                // Garment substitutes can change the whole silhouette. Fit the
+                // native body garment in place, preserving the game's own impeded state.
+                var lods = bodySlots != 0 ? nativeLods : ArmorCosmeticVariants.SelectLods(part, coverage.Mask, impeded);
                 if (lods == null) continue;
-                if (!ReferenceEquals(nativeLods, lods) && bodySlots != 0 &&
-                    !ArmorGarmentFit.CoveredSleeves(nativeLods, coverage.Mask, coverage.BoneRegions)) lods = nativeLods;
                 Mesh[] fittedLods = ReferenceEquals(nativeLods, lods) ? null : lods;
-                for (int i = 0; i < lods.Length; i++)
+                uint garmentMask = mask & ~HeadMask;
+                for (int i = 0; garmentMask != 0 && i < lods.Length; i++)
                 {
-                    var fitted = TryFit(coverage, lods[i], mask);
+                    var fitted = TryFit(coverage, lods[i], garmentMask);
                     if (fitted == null) continue;
                     if (fittedLods == null || ReferenceEquals(fittedLods, lods)) fittedLods = (Mesh[])lods.Clone();
                     fittedLods[i] = fitted;
@@ -252,22 +253,12 @@ namespace PlayerArmorMod
 
         static Mesh Fit(Coverage coverage, Mesh source, uint mask)
         {
-            if (source == null || !source.isReadable) return null;
+            if (source == null || !source.isReadable || coverage.Body == null) return null;
             var key = (source, mask);
             if (coverage.Fitted.TryGetValue(key, out var cached)) return cached;
 
             var vertices = source.vertices;
-            bool changed = false;
-            var helmet = (mask & HeadMask) != 0 ? coverage.Shells[(int)ArmorSlot.Head] : null;
-            if (helmet != null)
-                for (int i = 0; i < vertices.Length; i++)
-                    if (helmet.TryTuck(vertices[i], out var tucked))
-                    {
-                        vertices[i] = tucked;
-                        changed = true;
-                    }
-            if ((mask & ~HeadMask) != 0 && coverage.Body != null)
-                changed |= ArmorGarmentFit.Apply(source, vertices, mask, coverage.Shells, coverage.Body, coverage.BoneRegions);
+            bool changed = ArmorGarmentFit.Apply(source, vertices, mask, coverage.Shells, coverage.Body, coverage.BoneRegions);
 
             Mesh fitted = null;
             if (coverage.Fitted.Count >= 96) coverage.ClearFitted();

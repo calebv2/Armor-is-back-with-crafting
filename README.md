@@ -1,21 +1,29 @@
-# :shield: Player Armor 0.10.39 for A Township Tale
+# :shield: Player Armor 0.10.43 for A Township Tale
 
-Ten full armor sets, standalone helmets, 35 crafting recipes, and a dedicated Armor Workshop. Each set has seven pieces, and you can mix pieces from different sets.
+Nine obtainable full armor sets, standalone helmets, 35 crafting recipes, and a dedicated Armor Workshop. Each set has seven pieces, and you can mix pieces from different sets.
 
 ## Download and install
 
 | Package | DLL | Where to install |
 | --- | --- | --- |
-| Combined (`PlayerArmor-0.10.39.zip`) | `PlayerArmor.dll` | Shared `Mods` folder, server, or PC client |
-| Server (`PlayerArmor-0.10.39-Server.zip`) | `PlayerArmor.Server.dll` | Server `Mods` folder |
-| Client (`PlayerArmor-0.10.39-Client.zip`) | `PlayerArmor.Client.dll` | PC client `Mods` folder |
+| Combined (`PlayerArmor-0.10.43.zip`) | `PlayerArmor.dll` | Shared `Mods` folder, server, or PC client |
+| Server (`PlayerArmor-0.10.43-Server.zip`) | `PlayerArmor.Server.dll` | Server `Mods` folder |
+| Client (`PlayerArmor-0.10.43-Client.zip`) | `PlayerArmor.Client.dll` | PC client `Mods` folder |
 
 1. Install MelonLoader and SyncLib on the server and each PC client. This release was built with SyncLib 1.1.1.
 2. Choose one build per `Mods` folder. When switching builds, remove the previous Player Armor DLL from that folder.
 3. Copy the DLL from the ZIP's `Mods` folder into the corresponding `Mods` folder. The Combined build detects the process type automatically.
 4. Restart the server and clients. Keep your existing world save, `armor.json`, and `recipe-history.json`.
 
+Version 0.10.43 applies the new ratings to crafted gear with saved plate or wedge materials. It upgrades stock balance values in older server configurations and backs up the previous configuration. Existing equipped and stored armor keeps its original prefab identity and condition percentage.
+
 Version 0.10.38 fits body cosmetics under equipped armor. It uses compatible native fitted meshes where available. Other garments taper under the plates using the character's skin as a clearance boundary, with their original colors, patterns, and joints. Removing a piece restores the original garment shape in that area. The PC client applies the fit to the player and Equipment dummy.
+
+Version 0.10.42 fixes stretched head cosmetics when wearing a helmet. Head cosmetics use the original mesh or a compatible compact mesh authored by the game. A cosmetic without a compact mesh can still clip through some helmets.
+
+Version 0.10.41 presses body cosmetics along the local skin surface normal. It uses the game's current garment mesh and limits how much neighboring vertices can separate, so sleeves and hems retain their shape as the player moves.
+
+Version 0.10.40 supports crafting and per-plate metal colors with Sallet Helmet add-on 1.0.1. Install the separate add-on alongside Player Armor on the server and PC client.
 
 Version 0.10.37 gives the Armor Recipe Book a blue leather cover with a gold cuirass emblem. It opens at page 1 of the learned recipes, including on existing workshop lecterns. The server applies protection from its equipped armor inventory even during a client handshake or timeout. Equipped chest armor covers explosions and area damage that arrive without a body location. Phantom armor uses fewer render triangles, the workshop uses simpler floor collision, and the stand draws its wooden frame as one mesh.
 
@@ -39,44 +47,43 @@ The armor-wheel dummy shows a durability percentage and condition bar for each e
 
 - **Forgeguard** — 65% melee damage reduction · 75% projectile damage reduction · 500 base durability per piece · 24 base weight per set. Heavy forged plates, a raised collar, layered shoulder and waist plates, and articulated gauntlets. A full set reduces walking and running speed by 30%. Each equipped piece contributes to that penalty; taking it off removes its contribution. Uses medium square metal plates and buckles.
 
-- **Iron** — 35% damage reduction · 250 base durability per piece · 14 base weight per set. Uses forged medium square metal plates and buckles.
-- **Hebios** — 35% damage reduction · 250 base durability per piece · 12 base weight per set. Uses forged medium square metal plates and leather straps. Dyed straps keep their color.
-- **Leather** — 18% damage reduction · 125 durability per piece · 6 weight per set. The rolls set the panel colors, and the strips set the strap colors.
-- **Woodland** — 8 weight per set. Uses woodcut wedges and rope. Each panel takes on the color of its wood. Mixed woods keep their individual colors, and the piece averages the durability and protection of its wedges.
+- **Iron** — 35% protection with Iron plates · 250 base durability per piece · 14 base weight per set. Uses forged medium square metal plates and buckles.
+- **Hebios** — 31% protection with Iron plates · 250 base durability per piece · 10 base weight per set. Uses forged medium square metal plates and leather straps. Dyed straps keep their color.
+- **Leather** — 18% damage reduction · 125 durability per piece · 6 weight per set. The rolls set the panel colors, and the strips set the strap colors. Compatible Repair Shops discount leather armor quotes by 20%, rounded up to a whole coin.
+- **Woodland** — Uses woodcut wedges and rope. Each panel takes on the color of its wood. Mixed woods keep their individual colors, and the piece averages the durability, protection, and weight of its wedges.
 
 The Woodland Helmet uses three woodcut wedges and one rope clump. Each group of bucket staves takes on the color of its wedge. The iron bands are part of the helmet model.
 
-### Woodland stats per piece, using one wood throughout
+### Woodland stats using one wood throughout
 
-| Wood | Default durability per piece | Default damage reduction |
-| --- | ---: | ---: |
-| Birch | 100 | 14.4% |
-| Oak | 125 | 18% |
-| Walnut | 150 | 20.7% |
-| Redwood | 175 | 23.4% |
-| Ash | 200 | 26.1% |
+| Wood | Melee | Blunt melee | Projectiles | Durability per piece | Full-set weight |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Birch | 14% | 19% | 10% | 100 | 6.5 |
+| Oak | 22% | 27% | 18% | 125 | 8 |
+| Walnut | 30% | 35% | 25% | 150 | 8.5 |
+| Redwood | 38% | 43% | 33% | 175 | 7.5 |
+| Ash | 45% | 50% | 40% | 200 | 9 |
 
 ## :evergreen_tree: Found in the world
 
-- **Phantom** — Each Phantom kill has a **1% chance (1 in 100)** to drop one piece. All seven pieces are equally likely. Phantoms fading at dawn do not drop armor. The set is loot-only, with 18% damage reduction and 125 durability per piece by default. A full set weighs 9.
-- **Mushroom Warden** — 18% damage reduction · 125 durability per piece · 5 weight per set. World loot chests have a 10% chance to add one random piece when stocked or restocked, if a compatible slot is free.
-- **Wyrm** — 18% damage reduction · 125 durability per piece · 9 weight per set. Each regular Wyrm kill has a **5% chance (1 in 20)** to drop one random Wyrm piece.
-- **Crystal Wyrm** — 30% damage reduction · 250 durability per piece · 9 weight per set. Each Crystal Wyrm kill has a **5% chance (1 in 20)** to drop one random Crystal Wyrm piece. Trial Wyrms roll from the pool for their matching variant.
-- **Fire Wyrm** — 36% damage reduction · 287.5 durability per piece · 9 weight per set by default. Each Fire Wyrm kill has a **1% chance (1 in 100)** to drop one random piece. Fire Wyrms are available on deep floors 101–200 with Extended Televator 1.2.3 or later. The set is loot-only.
+- **Mushroom Warden** — 18% damage reduction · 125 durability per piece · 5 weight per set. The cuirass gives 28% splash protection by default. World loot chests have a 10% chance to add one random piece when stocked or restocked, if a compatible slot is free.
+- **Wyrm** — 20% damage reduction · 125 durability per piece · 9 weight per set. Takes 20% less durability wear from creature melee. Each regular Wyrm kill has a **5% chance (1 in 20)** to drop one random piece.
+- **Crystal Wyrm** — 40% damage reduction · 250 durability per piece · 9 weight per set. Takes 20% less durability wear from projectiles. Each Crystal Wyrm kill has a **5% chance (1 in 20)** to drop one random piece. Trial Wyrms roll from the pool for their matching variant.
+- **Fire Wyrm** — 60% damage reduction · 287.5 durability per piece · 9 weight per set. The cuirass blocks 35% of the fire blast and burn damage from Extended Televator’s Fire Wyrms. Each Fire Wyrm kill has a **1% chance (1 in 100)** to drop one random piece.
 - **Newsboy Cap** — Cosmetic headwear · 0.5 item weight. World loot chests have a **1% chance (1 in 100)** to add a cap when stocked or restocked if a compatible slot is free.
 - **Bucket Helmet** — 18% damage reduction · 125 durability · 1.5 item weight. World loot chests have a separate **1% chance (1 in 100)** to add a helmet when stocked or restocked if a compatible slot is free.
 - **Spriggull Helmet** — 18% damage reduction · 125 durability · 1.5 item weight. Each Spriggull kill has a **1% chance (1 in 100)** to drop one helmet.
 - **Cauldron Helmet** — 18% damage reduction · 125 durability · 1.5 item weight. It has its own **1% chance (1 in 100)** on world chest stock or restock when a compatible slot is free.
 
+**Phantom is retired from drops and admin spawning.** Players can still wear, repair, trade, and display existing pieces.
+
 ## :crossed_swords: Protection, wear, and weight
 
-The piece covering the area hit reduces eligible slashing, piercing, blunt, and explosive damage. Chest armor covers explosions and area damage that reach the player without a specific hit location. Protection applies per hit without stacking across your outfit. Falls, hunger, poison, and fire bypass armor.
+The piece covering the area hit reduces eligible slashing, piercing, blunt, and explosive damage. Chest armor covers explosions and area damage that reach the player without a specific hit location. Protection applies per hit without stacking across your outfit. Falls, hunger, poison, and environmental fire bypass armor.
 
 By default, each point of damage absorbed costs one point of durability. At zero durability, the piece stops protecting until repaired. Held, stored, and worn armor count toward ATT’s normal load, which can affect climbing. Chest pieces weigh the most.
 
-**Iron and Hebios** can use mixed metals. Each plate keeps its metal’s color. The plate weight and durability multipliers are averaged separately, and protection stays at 35%.
-
-**Forgeguard** also inherits plate colors, material weight, and durability multipliers. Its protection remains 65% melee / 75% projectile regardless of plate metal. Its movement penalty is separate from the native item-weight system.
+**Iron, Hebios, Forgeguard, and the optional Sallet** average the ratings of their plates for melee and projectile protection. Weight and durability multipliers are averaged separately. Gold starts at 15%. With the top configured metal, Iron and Sallet reach 65%, Hebios reaches 55%, and Forgeguard reaches 90%. Forgeguard’s movement penalty is separate from the native item-weight system.
 
 Older pieces without a saved material palette keep their original appearance.
 
@@ -86,16 +93,16 @@ Each total covers all seven pieces with every plate made from the same standard 
 
 | Plate metal | Iron set weight | Hebios set weight |
 | --- | ---: | ---: |
-| Mythril | 10.50 | 9.00 |
-| Copper | 11.90 | 10.20 |
-| Iron | 14.00 | 12.00 |
-| Red Iron | 16.80 | 14.40 |
-| Palladium | 17.50 | 15.00 |
-| Silver | 21.00 | 18.00 |
-| Electrum | 22.40 | 19.20 |
-| Viridium | 24.50 | 21.00 |
-| Gold | 42.00 | 36.00 |
-| Valyan | 42.00 | 36.00 |
+| Mythril | 10.50 | 7.50 |
+| Copper | 11.90 | 8.50 |
+| Iron | 14.00 | 10.00 |
+| Red Iron | 16.80 | 12.00 |
+| Palladium | 17.50 | 12.50 |
+| Silver | 21.00 | 15.00 |
+| Electrum | 22.40 | 16.00 |
+| Viridium | 24.50 | 17.50 |
+| Gold | 42.00 | 30.00 |
+| Valyan | 42.00 | 30.00 |
 
 ## :hammer: Taking armor apart
 
@@ -122,7 +129,9 @@ Three armor workbenches, four display stands, a table with a lockbox, and a dedi
 
 Server settings live in `UserData/PlayerArmor/armor.json`. The release ZIP includes [ExampleArmor.json](ExampleArmor.json), which shows how to configure armor stats, wood multipliers, recipes, and Mushroom Warden chest odds.
 
-Fire Wyrm pieces without an explicit settings entry get 15% more durability and 20% more damage reduction than the matching Crystal Wyrm piece, within the normal settings limits.
+Fire Wyrm pieces use 60% base protection. When a Fire Wyrm entry is missing, its durability defaults to 115% of the matching Crystal Wyrm piece.
+
+`metalMaterials` lets a server define ratings for standard or custom metal. Use the stable material hash or the physical material name and enter protection ratings as fractions. Unlisted metals use the configured base protection. `woodMaterials` defines Woodland durability, protection, and weight multipliers.
 
 To troubleshoot armor combat or crafting, create an empty `UserData/PlayerArmor/diagnostics.enabled` file for the game instance you want to trace, then restart it. Delete the file and restart to turn detailed tracing off again. Combat hit traces are written on the server. Crafting traces are available on both the server and PC client.
 
@@ -226,18 +235,6 @@ spawn PLAYER ATT_FireWyrmArmor_Pauldron_Right
 spawn PLAYER ATT_FireWyrmArmor_Bracer_Left
 spawn PLAYER ATT_FireWyrmArmor_Bracer_Right
 spawn PLAYER ATT_FireWyrmArmor_Tassets
-```
-
-### Phantom armor
-
-```text
-spawn PLAYER ATT_PhantomArmor_Helmet
-spawn PLAYER ATT_PhantomArmor_Cuirass
-spawn PLAYER ATT_PhantomArmor_Pauldron_Left
-spawn PLAYER ATT_PhantomArmor_Pauldron_Right
-spawn PLAYER ATT_PhantomArmor_Bracer_Left
-spawn PLAYER ATT_PhantomArmor_Bracer_Right
-spawn PLAYER ATT_PhantomArmor_Tassets
 ```
 
 ### Standalone helmets

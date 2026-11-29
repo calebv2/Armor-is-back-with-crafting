@@ -75,7 +75,7 @@ namespace PlayerArmorMod
             {'Y',"10001/10001/01010/00100/00100/00100/00100"},{'Z',"11111/00001/00010/00100/01000/10000/11111"}
         };
         internal static string Header(ArmorStyle style)
-        {switch(style){case ArmorStyle.Metal:return "METAL ARMOR";case ArmorStyle.Leather:return "LEATHER ARMOR";case ArmorStyle.Woodland:return "WOODLAND ARMOR";case ArmorStyle.Hebios:return "HEBIOS ARMOR";case ArmorStyle.Mushroom:return "MUSHROOM ARMOR";case ArmorStyle.Forgeguard:return "FORGEGUARD";default:throw new ArgumentOutOfRangeException("style");}}
+        {switch(style){case ArmorStyle.Metal:return "METAL ARMOR";case ArmorStyle.Leather:return "LEATHER ARMOR";case ArmorStyle.Woodland:return "WOODLAND ARMOR";case ArmorStyle.Hebios:return "HEBIOS ARMOR";case ArmorStyle.Mushroom:return "MUSHROOM ARMOR";case ArmorStyle.Forgeguard:return "FORGEGUARD";case ArmorStyle.SalletHelmet:return "SALLET";default:throw new ArgumentOutOfRangeException("style");}}
         internal static string Part(ArmorSlot slot)
         {
             switch(slot)

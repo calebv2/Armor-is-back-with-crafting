@@ -63,7 +63,15 @@ namespace PlayerArmorMod
             integrity.SetValue(module,value);baseDurability.SetValue(module,maximum);currentDurability.SetValue(module,maximum*value);return module;
         }
         static void ConfigurationChanged()
-        {if(NetworkSceneManager.IsServer)foreach(var marker in new List<ArmorPickup>(active))if(marker!=null)Normalize(marker);}
+        {
+            if(!NetworkSceneManager.IsServer)return;
+            foreach(var marker in new List<ArmorPickup>(active))
+            {
+                if(marker==null)continue;
+                Normalize(marker);
+                marker.GetComponent<ArmorMaterialState>()?.RefreshWeight();
+            }
+        }
         static bool CheckBreakPrefix(DurabilityModule __instance,ref bool __result)
         {
             var marker=Marker(__instance);if(marker==null)return true;

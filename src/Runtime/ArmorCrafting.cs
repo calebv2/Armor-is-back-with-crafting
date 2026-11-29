@@ -83,11 +83,11 @@ namespace PlayerArmorMod
             var planned=new List<Recipe>();
             foreach(var piece in definitions)
             {
-                var result=assets.PiecesFor(piece.Style)[(int)piece.Slot];
+                var result=assets.PrefabFor(piece.Style,piece.Slot);
                 if(result==null||result.GetComponent<Pickup>()==null)throw new InvalidOperationException("Missing recipe result "+piece.PrefabName);
                 if(ArmorCatalog.IsChestOnly(piece.Style))chestOnlyResults.Add(result.Hash);
                 string leaf=piece.ArtRootName.Substring(piece.ArtRootName.LastIndexOf('/')+1);
-                var art=piece.Style==ArmorStyle.Forgeguard?assets.PickupArt(piece):assets.VisualTemplate.transform.Find("Pickups/"+piece.Style+"/"+leaf);
+                var art=piece.Style==ArmorStyle.Forgeguard||piece.Style==ArmorStyle.SalletHelmet?assets.PickupArt(piece):assets.VisualTemplate.transform.Find("Pickups/"+piece.Style+"/"+leaf);
                 var mesh=art==null?null:art.GetComponent<MeshFilter>();
                 if(mesh==null||mesh.sharedMesh==null)throw new InvalidOperationException("Missing compact recipe art "+piece.PrefabName);
                 CheckHash<Glyph>(ArmorCraftingPlan.GlyphHash(piece.PrefabName));
@@ -220,6 +220,8 @@ namespace PlayerArmorMod
             if(layout>=3)ArmorCraftingMesh.PrepareJigMeshes(meshes,primary,recipe.Piece.Style,recipe.Piece.Slot);
             for(int i=0;i<count;i++)collisionMeshes[i]=ArmorCraftingMesh.CollisionProxy(meshes[i]);
             var requiresNails=sources.Select(source=>!string.Equals(Compact(source.source.name),"ropeclump",StringComparison.Ordinal)).ToArray();
+            bool sallet=recipe.Piece.Style==ArmorStyle.SalletHelmet;
+            if(sallet)requiresNails[0]=false; // Seat the shell before fastening the visor.
             Vector3[] nailPositions;Quaternion[] nailRotations;
             if(layout>=3)
             {
@@ -246,7 +248,7 @@ namespace PlayerArmorMod
                     // A short joint rivet may stay straight; this limits its
                     // physical bend, not which native hammer hits are accepted.
                     nailTime=90,progressHealth=.5f,maxDeviance=recipe.Jig==null?45:Math.Max(0,clearance[i]),maxDamagePerHit=.3f};
-                result[i]=new GenericCraftingPieceDefinition{hash=i+1,source=original.source,level=recipe.Jig==null?0:recipe.Jig.Levels[i],mesh=meshes[i],collisionMesh=collisionMeshes[i],
+                result[i]=new GenericCraftingPieceDefinition{hash=i+1,source=original.source,level=sallet?i:recipe.Jig==null?0:recipe.Jig.Levels[i],mesh=meshes[i],collisionMesh=collisionMeshes[i],
                     position=new SerializedTransform{position=Vector3.zero,rotation=Quaternion.identity,scale=Vector3.one},failureHealth=3,
                     isCritical=false,resultHash=0,minChiselHitDamageToFall=.5f,materialChannel=original.materialChannel,defaultMaterial=original.defaultMaterial,
                     avoidsAtlasing=original.avoidsAtlasing,nailSettings=nails};

@@ -187,7 +187,7 @@ namespace PlayerArmorMod
         {return style==ArmorStyle.SalletHelmet?4:(int)style-(int)ArmorStyle.NewsboyHelmet;}
         internal static bool IsWoodlandHelmet(ArmorPieceDefinition piece)
         {return piece.Style==ArmorStyle.Woodland&&piece.Slot==ArmorSlot.Head;}
-        public static bool UsesMetalMaterials(ArmorStyle style){return style==ArmorStyle.Metal||style==ArmorStyle.Hebios||style==ArmorStyle.Forgeguard;}
+        public static bool UsesMetalMaterials(ArmorStyle style){return style==ArmorStyle.Metal||style==ArmorStyle.Hebios||style==ArmorStyle.Forgeguard||style==ArmorStyle.SalletHelmet;}
         public static bool UsesCraftMaterials(ArmorStyle style){return UsesMetalMaterials(style)||style==ArmorStyle.Woodland||style==ArmorStyle.Leather;}
         public static bool IsChestOnly(ArmorStyle style){return style==ArmorStyle.Mushroom;}
         internal static bool IsWyrmStyle(ArmorStyle style){return style==ArmorStyle.Wyrm||style==ArmorStyle.CrystalWyrm||style==ArmorStyle.FireWyrm;}
